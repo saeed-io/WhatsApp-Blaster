@@ -86,7 +86,7 @@ Kisi ka dimagh kharab na karo spam bhej ke 😂🙏
 
 ## 🙏 Credits
 
-Made with 💖 by [༯𝙎ค૯𝙀𝘿](https://github.com/SaeedX302)  
+Made with 💖 by [༯𝙎ค૯𝙀𝘿](https://github.com/saeed-io)  
 Aapka apna 🧠 Mastermind.
 
 ---
