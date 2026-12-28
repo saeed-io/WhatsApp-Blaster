@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>WA Spammer Pro</title>
+  <title>WhatsApp Blaster</title>
 
   <!-- System / San Francisco fallback stack -->
   <style>
@@ -42,8 +42,8 @@
   <div class="container">
     <header class="header-row" role="banner">
       <div class="brand">
-        <h1 class="title">WA Spammer Pro</h1>
-        <span class="subtitle">Liquid Glass Theme</span>
+        <h1 class="title">WhatsApp Blaster</h1>
+        <span class="subtitle">Multi-message sender for WhatsApp Web</span>
       </div>
 
       <div class="theme-control" title="Toggle theme">
@@ -53,71 +53,39 @@
     </header>
 
     <nav class="tab-buttons" role="tablist" aria-label="Message mode tabs">
-      <button id="tab1Btn" class="tab-btn active" role="tab" aria-controls="tab1" aria-selected="true">Type Message</button>
-      <button id="tab2Btn" class="tab-btn" role="tab" aria-controls="tab2" aria-selected="false">Multiple</button>
+      <button id="tab1Btn" class="tab-btn active" role="tab" aria-controls="tab1" aria-selected="true">Line by Line</button>
+      <button id="tab2Btn" class="tab-btn" role="tab" aria-controls="tab2" aria-selected="false">Repeat</button>
     </nav>
 
     <main class="tabs">
       <section id="tab1" class="tab-content active" role="tabpanel" aria-labelledby="tab1Btn">
-        <label for="msgBox" class="field-label">1. Type Message</label>
+        <label for="msgBox" class="field-label">Your messages — one per line</label>
 
         <div class="glass-card">
-          <textarea id="msgBox" placeholder="Type your message — each line will be sent as a separate message" aria-label="Type message"></textarea>
-          <button id="sendBtn1" class="action-btn shimmer" title="Send messages line by line">🚀 Send Spam</button>
+          <textarea id="msgBox" placeholder="Type here — each line will be sent as a separate message" aria-label="Type message"></textarea>
+          <button id="sendBtn1" class="action-btn shimmer" title="Send messages line by line">Send Messages</button>
         </div>
       </section>
 
       <section id="tab2" class="tab-content" role="tabpanel" aria-labelledby="tab2Btn" hidden>
-        <label for="msgBox2" class="field-label">2. Type Message</label>
+        <label for="msgBox2" class="field-label">Message to repeat</label>
 
         <div class="glass-card">
-          <textarea id="msgBox2" placeholder="Type your single message here" aria-label="Message to repeat"></textarea>
+          <textarea id="msgBox2" placeholder="Type the message to repeat" aria-label="Message to repeat"></textarea>
 
-          <label for="msgCount" class="field-label small">How many times to send?</label>
-          <input id="msgCount" type="number" min="1" placeholder="Enter a number" aria-label="Number of times to send" />
+          <label for="msgCount" class="field-label small">How many times? (max 100)</label>
+          <input id="msgCount" type="number" min="1" max="100" placeholder="Enter a number (1–100)" aria-label="Number of times to send" />
 
-          <button id="sendBtn2" class="action-btn shimmer" title="Send repeated messages">🚀 Send Spam</button>
+          <button id="sendBtn2" class="action-btn shimmer" title="Send repeated messages">Send Messages</button>
         </div>
       </section>
     </main>
 
     <footer class="footer" role="contentinfo">
-      <p>Credits to <a href="https://github.com/saeed-io/WhatsApp-Spam/" target="_blank" rel="noopener noreferrer">༯𝙎ค૯𝙀𝘿</a></p>
+      <p>Built by <a href="https://github.com/saeed-io" target="_blank" rel="noopener noreferrer">Saeed</a> · TSun Studio</p>
     </footer>
   </div>
 
-  <!-- Minimal UI-only script kept here so popup.js can still mount -->
-  <script>
-    (function () {
-      const toggle = document.getElementById('themeToggle');
-      const saved = localStorage.getItem('liquid-theme') || 'on';
-      if (saved === 'on') document.body.classList.add('liquid-glass-mode');
-      else document.body.classList.remove('liquid-glass-mode');
-      toggle.checked = saved === 'on';
-      toggle.addEventListener('change', () => {
-        const on = toggle.checked;
-        document.body.classList.toggle('liquid-glass-mode', on);
-        localStorage.setItem('liquid-theme', on ? 'on' : 'off');
-      });
-
-      // Tab activation (keeps original IDs)
-      const tab1Btn = document.getElementById('tab1Btn');
-      const tab2Btn = document.getElementById('tab2Btn');
-      const tab1 = document.getElementById('tab1');
-      const tab2 = document.getElementById('tab2');
-      function activateTab(btn, panel) {
-        [tab1Btn, tab2Btn].forEach(b => b.classList.toggle('active', b === btn));
-        [tab1, tab2].forEach(p => {
-          if (p === panel) { p.classList.add('active'); p.removeAttribute('hidden'); }
-          else { p.classList.remove('active'); p.setAttribute('hidden','true'); }
-        });
-      }
-      tab1Btn.addEventListener('click', ()=> activateTab(tab1Btn, tab1));
-      tab2Btn.addEventListener('click', ()=> activateTab(tab2Btn, tab2));
-    })();
-  </script>
-
-  <!-- Keep original behavior JS loaded after UI -->
   <script src="popup.js"></script>
 </body>
 </html>

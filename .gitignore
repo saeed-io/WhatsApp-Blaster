@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencies / build output (none required, kept for safety)
+node_modules/
+dist/
+
+# Packaged extension archives
+*.zip
+*.crx
+*.pem
+
+# Logs & local env
+*.log
+.env
+.env.*
+!.env.example
