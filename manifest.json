@@ -1,19 +1,23 @@
 {
   "manifest_version": 3,
-  "name": "WhatsApp Bakchodi Blaster",
-  "version": "1.0",
-  "description": "Spam WhatsApp Web with your own custom chutiya messages.",
+  "name": "WhatsApp Blaster",
+  "version": "1.1.0",
+  "description": "Send multi-line or repeated messages on WhatsApp Web from a clean, tab-based popup.",
+  "author": "Saeed (TSun Studio)",
+  "homepage_url": "https://github.com/saeed-io/WhatsApp-Blaster",
   "permissions": ["scripting", "activeTab"],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
   "action": {
     "default_popup": "popup.html",
+    "default_title": "WhatsApp Blaster",
     "default_icon": {
       "16": "icon.png",
       "48": "icon.png",
       "128": "icon.png"
     }
-  },
-  "content_scripts": [{
-    "matches": ["https://web.whatsapp.com/*"],
-    "js": ["content.js"]
-  }]
+  }
 }
